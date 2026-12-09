@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --ll-bg-main: #0B090A;
+  --ll-bg-secondary: #161A1D;
+  --ll-red-deep: #660708;
+  --ll-red-dark: #A4161A;
+  --ll-red-primary: #BA181B;
+  --ll-red-accent: #E5383B;
+  --ll-text-muted: #B1A7A6;
+  --ll-text-secondary: #D3D3D3;
+  --ll-bg-light: #F5F3F4;
+  --ll-white: #FFFFFF;
+
+  --ll-font-display: 'Outfit', 'Manrope', system-ui, -apple-system, sans-serif;
+  --ll-font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --ll-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --ll-radius-sm: 6px;
+  --ll-radius-md: 12px;
+  --ll-radius-lg: 16px;
+  --ll-border-subtle: rgba(211, 211, 211, 0.11);
+  --ll-border-strong: rgba(211, 211, 211, 0.22);
+  --ll-border-red: rgba(229, 56, 59, 0.36);
+}
+
+@layer base {
+  html {
+    background-color: var(--ll-bg-main);
+    color: var(--ll-white);
+    font-family: var(--ll-font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ll-bg-main);
+    color: var(--ll-white);
+    overflow-x: clip;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--ll-font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--ll-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Responsive 3D scroll perspective containers (prevents awkward mobile distortion) */
+.ll-perspective-stage {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+@media (min-width: 1024px) {
+  .ll-perspective-stage {
+    perspective: 1450px;
+  }
+}
+
+/* Precision scientific micro-dot viewport matrix (strictly brand palette) */
+.ll-dot-grid {
+  background-image: radial-gradient(rgba(211, 211, 211, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Architectural hairline surface panel */
+.ll-surface {
+  background: linear-gradient(180deg, rgba(22, 26, 29, 0.94) 0%, rgba(11, 9, 10, 0.96) 100%);
+  border: 1px solid rgba(211, 211, 211, 0.11);
+}
+
+.ll-surface-elevated {
+  background: linear-gradient(160deg, rgba(22, 26, 29, 0.96) 0%, rgba(11, 9, 10, 0.98) 100%);
+  border: 1px solid rgba(211, 211, 211, 0.14);
+  box-shadow: 0 24px 60px rgba(11, 9, 10, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Subtle glassmorphic panel (only for non-WebGL surfaces) */
+.ll-glass {
+  background: rgba(22, 26, 29, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(211, 211, 211, 0.13);
+}
+
+/* Calibrated primary action button with subtle studio lighting depth */
+.ll-btn-primary {
+  background: linear-gradient(180deg, #E5383B 0%, #BA181B 52%, #A4161A 100%);
+  box-shadow: 0 10px 28px rgba(102, 7, 8, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease;
+}
+
+.ll-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 34px rgba(186, 24, 27, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  filter: brightness(1.05);
+}
+
+.ll-btn-primary:active {
+  transform: translateY(0);
+}
+
+.ll-btn-secondary {
+  background: rgba(22, 26, 29, 0.92);
+  border: 1px solid rgba(211, 211, 211, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease;
+}
+
+.ll-btn-secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(229, 56, 59, 0.55);
+  background: rgba(102, 7, 8, 0.36);
+}
+
+/* Custom subtle scrollbar within brand palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ll-bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2B2E33;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ll-red-dark);
+}
+
+/* Leaflet dark styling strictly inside LifeLink palette */
+.leaflet-container {
+  background: #0B090A !important;
+  font-family: var(--ll-font-body) !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #161A1D !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(211, 211, 211, 0.18) !important;
+  box-shadow: 0 12px 32px rgba(11, 9, 10, 0.7) !important;
+  border-radius: 10px !important;
+}
+
+.leaflet-popup-close-button {
+  color: #B1A7A6 !important;
+}
+
+.leaflet-control-zoom a {
+  background: #161A1D !important;
+  color: #FFFFFF !important;
+  border-color: rgba(211, 211, 211, 0.18) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #660708 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(11, 9, 10, 0.8) !important;
+  color: #B1A7A6 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #D3D3D3 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

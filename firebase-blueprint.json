@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account record with role and notification language preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["user", "donor", "hospital_staff", "admin"] },
+        "mobile": { "type": "string", "maxLength": 15 },
+        "mobileVerified": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["en", "kn", "hi"] },
+        "suspended": { "type": "boolean" },
+        "deletionRequested": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "mobile", "mobileVerified", "language", "suspended", "deletionRequested", "createdAt", "updatedAt"]
+    },
+    "DonorProfile": {
+      "title": "DonorProfile",
+      "description": "Private voluntary donor registration profile containing PII, strictly restricted to owner and admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "mobile": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[6-9][0-9]{9}$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "dob": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "adultConfirmed": { "type": "boolean" },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "bloodGroupVerified": { "type": "boolean" },
+        "verifiedByPartnerName": { "type": "string", "maxLength": 140 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "pincode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[1-9][0-9]{5}$" },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "geohash": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "available": { "type": "boolean" },
+        "notifyInApp": { "type": "boolean" },
+        "notifyPush": { "type": "boolean" },
+        "notifyEmergencyOnly": { "type": "boolean" },
+        "consentNetwork": { "type": "boolean" },
+        "consentLocation": { "type": "boolean" },
+        "consentAlerts": { "type": "boolean" },
+        "donationCount": { "type": "number" },
+        "lastDonatedDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "mobile", "email", "dob", "adultConfirmed", "bloodGroup", "bloodGroupVerified", "verifiedByPartnerName", "state", "city", "pincode", "locality", "approxLat", "approxLng", "geohash", "available", "notifyInApp", "notifyPush", "notifyEmergencyOnly", "consentNetwork", "consentLocation", "consentAlerts", "donationCount", "lastDonatedDate", "createdAt", "updatedAt"]
+    },
+    "DonorAvailability": {
+      "title": "DonorAvailability",
+      "description": "Non-PII anonymized geographical and availability index used by the backend matching engine.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "bloodGroupVerified": { "type": "boolean" },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "pincode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[1-9][0-9]{5}$" },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "geohash": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "available": { "type": "boolean" },
+        "notifyInApp": { "type": "boolean" },
+        "notifyPush": { "type": "boolean" },
+        "lastNotifiedAt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "bloodGroup", "bloodGroupVerified", "city", "pincode", "locality", "approxLat", "approxLng", "geohash", "available", "notifyInApp", "notifyPush", "lastNotifiedAt", "updatedAt"]
+    },
+    "BloodRequest": {
+      "title": "BloodRequest",
+      "description": "Emergency blood request with lifecycle status, verification metadata, and audit history.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "requesterMobile": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[6-9][0-9]{9}$" },
+        "patientBloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "component": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "unitsRequested": { "type": "number" },
+        "hospitalName": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "hospitalLocation": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "pincode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[1-9][0-9]{5}$" },
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "geohash": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "urgency": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "requiredBy": { "type": "string", "minLength": 8, "maxLength": 40 },
+        "relationship": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "hospitalContact": { "type": "string", "minLength": 6, "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["Draft", "Submitted", "Under Verification", "Verified", "Active", "Donors Responding", "Coordination in Progress", "Fulfilled", "Cancelled", "Expired"]
+        },
+        "currentWaveKm": { "type": "number" },
+        "duplicateHash": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "verifiedByUid": { "type": "string", "maxLength": 128 },
+        "verifiedByOrg": { "type": "string", "maxLength": 140 },
+        "verificationNotes": { "type": "string", "maxLength": 400 },
+        "donorResponseCount": { "type": "number" },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "auditHistory": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "requesterUid", "requesterName", "requesterMobile", "patientBloodGroup", "component", "unitsRequested", "hospitalName", "hospitalLocation", "city", "pincode", "approxLat", "approxLng", "geohash", "urgency", "requiredBy", "relationship", "hospitalContact", "status", "currentWaveKm", "duplicateHash", "verifiedByUid", "verifiedByOrg", "verificationNotes", "donorResponseCount", "expiresAt", "auditHistory", "createdAt", "updatedAt"]
+    },
+    "DonorMatch": {
+      "title": "DonorMatch",
+      "description": "Backend-computed potential donor match linking a verified request to a specific donor without exposing private donor databases.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bloodGroup": { "type": "string", "enum": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] },
+        "component": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "unitsRequested": { "type": "number" },
+        "hospitalName": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "hospitalLocation": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "pincode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[1-9][0-9]{5}$" },
+        "urgency": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "hospitalContact": { "type": "string", "minLength": 6, "maxLength": 80 },
+        "approxDistanceKm": { "type": "number" },
+        "waveKm": { "type": "number" },
+        "responseStatus": { "type": "string", "enum": ["Pending", "Interested", "Contact Requested", "Connected", "Not Available", "Withdrawn"] },
+        "donorNote": { "type": "string", "maxLength": 300 },
+        "donorShareContactConsent": { "type": "boolean" },
+        "donorContactMobile": { "type": "string", "maxLength": 15 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matchId", "requestId", "donorUid", "requesterUid", "bloodGroup", "component", "unitsRequested", "hospitalName", "hospitalLocation", "city", "pincode", "urgency", "hospitalContact", "approxDistanceKm", "waveKm", "responseStatus", "donorNote", "donorShareContactConsent", "donorContactMobile", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Targeted lock-screen-safe alert or status notification for a specific user.",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["new_request", "status_update", "donor_response", "verification_complete", "request_cancelled", "coordination_update"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 4, "maxLength": 600 },
+        "requestId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "deliveryChannel": { "type": "string", "enum": ["in_app", "push_and_in_app"] },
+        "deliveryStatus": { "type": "string", "enum": ["delivered", "queued_fcm_pending"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notificationId", "recipientUid", "type", "title", "body", "requestId", "read", "deliveryChannel", "deliveryStatus", "createdAt"]
+    },
+    "PartnerOrganisation": {
+      "title": "PartnerOrganisation",
+      "description": "Hospital or licensed blood centre partner record. Verification controlled strictly by admins.",
+      "type": "object",
+      "properties": {
+        "partnerId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "orgType": { "type": "string", "enum": ["Hospital", "Blood Centre"] },
+        "address": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "pincode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[1-9][0-9]{5}$" },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "officialContact": { "type": "string", "minLength": 6, "maxLength": 80 },
+        "licenceNumber": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "verificationStatus": { "type": "string", "enum": ["Pending", "Verified", "Rejected", "Suspended"] },
+        "verifiedByUid": { "type": "string", "maxLength": 128 },
+        "operatingHours": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["partnerId", "ownerUid", "name", "orgType", "address", "city", "pincode", "locality", "lat", "lng", "officialContact", "licenceNumber", "verificationStatus", "verifiedByUid", "operatingHours", "createdAt", "updatedAt"]
+    },
+    "ConsentRecord": {
+      "title": "ConsentRecord",
+      "description": "Immutable user consent record for network participation, location, alerts, and contact sharing.",
+      "type": "object",
+      "properties": {
+        "consentId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "consentType": { "type": "string", "enum": ["donor_network", "location_processing", "emergency_alerts", "contact_sharing"] },
+        "granted": { "type": "boolean" },
+        "version": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["consentId", "uid", "consentType", "granted", "version", "createdAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable administrative audit trail.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "targetCollection": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "adminUid", "adminEmail", "action", "targetCollection", "targetId", "details", "createdAt"]
+    },
+    "AbuseReport": {
+      "title": "AbuseReport",
+      "description": "Abuse report, privacy concern, or feedback record.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "targetRef": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["Open", "Reviewed", "Resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reportId", "reporterUid", "category", "subject", "description", "targetRef", "status", "createdAt"]
+    },
+    "PlatformStats": {
+      "title": "PlatformStats",
+      "description": "Publicly readable aggregate platform counters derived from genuine database mutations.",
+      "type": "object",
+      "properties": {
+        "registeredDonors": { "type": "number" },
+        "activeRequests": { "type": "number" },
+        "verifiedPartners": { "type": "number" },
+        "successfulConnections": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["registeredDonors", "activeRequests", "verifiedPartners", "successfulConnections", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-managed administrator role assignment document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Trusted administrator role allowlist." },
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserAccount" }, "description": "Private user account profiles." },
+    "/donor_profiles/{uid}": { "schema": { "$ref": "#/entities/DonorProfile" }, "description": "Private voluntary donor registration profiles (PII-isolated)." },
+    "/donor_availability/{uid}": { "schema": { "$ref": "#/entities/DonorAvailability" }, "description": "Non-PII approximate geo and availability matching index." },
+    "/blood_requests/{requestId}": { "schema": { "$ref": "#/entities/BloodRequest" }, "description": "Emergency blood requests with verification and audit trail." },
+    "/donor_matches/{matchId}": { "schema": { "$ref": "#/entities/DonorMatch" }, "description": "Per-donor potential match invitations and responses." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "Targeted user notifications." },
+    "/partners/{partnerId}": { "schema": { "$ref": "#/entities/PartnerOrganisation" }, "description": "Hospitals and licensed blood centres." },
+    "/consents/{consentId}": { "schema": { "$ref": "#/entities/ConsentRecord" }, "description": "Immutable user consent log." },
+    "/admin_logs/{logId}": { "schema": { "$ref": "#/entities/AdminLog" }, "description": "Immutable admin audit log." },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/AbuseReport" }, "description": "Abuse reports and feedback submissions." },
+    "/public_stats/{statId}": { "schema": { "$ref": "#/entities/PlatformStats" }, "description": "Public aggregate database counters." }
+  }
+}
